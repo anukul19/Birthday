@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Happy Birthday Bhavi ❤️</title>
+    <style>
+        :root {
+            --bg: #0f1724;
+            --card: #0b1220;
+            --accent: #ff6b9f;
+            --soft: #f7f7fb;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: "Helvetica Neue", Inter, system-ui, Arial;
+            background:
+                radial-gradient(1200px 600px at 10% 10%, rgba(255, 107, 159, 0.08), transparent 10%),
+                radial-gradient(1000px 500px at 90% 90%, rgba(106, 90, 205, 0.05), transparent 10%),
+                var(--bg);
+            color: var(--soft);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 980px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(2, 6, 23, 0.7);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 0;
+        }
+
+        @media(max-width:880px) {
+            .card {
+                grid-template-columns: 1fr;
+                max-width: 720px;
+            }
+        }
+
+        .left {
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            justify-content: center;
+            position: relative;
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .title .heart {
+            background: linear-gradient(90deg, #ff8aa0, #ffa6d1);
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(255, 107, 159, 0.18);
+        }
+
+        .subtitle {
+            color: rgba(247, 247, 251, 0.85);
+            font-size: 15px;
+            line-height: 1.5
+        }
+
+        .shayari {
+            margin-top: 6px;
+            font-size: 18px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), transparent);
+            padding: 18px;
+            border-radius: 12px;
+            line-height: 1.45;
+            color: #fff;
+        }
+
+        .actions {
+            margin-top: 12px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: 0;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--accent), #ff9ab8);
+            color: white;
+            box-shadow: 0 6px 18px rgba(255, 107, 159, 0.12);
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--soft);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: none;
+        }
+
+        /* right - image area */
+        .right {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .frame {
+            width: 100%;
+            max-width: 360px;
+            height: 360px;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .8s ease
+        }
+
+        .frame .caption {
+            position: absolute;
+            left: 12px;
+            bottom: 12px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.35);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .dots {
+            display: flex;
+            gap: 8px;
+            margin-top: 6px
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            cursor: pointer
+        }
+
+        .dot.active {
+            background: var(--accent);
+            transform: scale(1.15)
+        }
+
+        .small-note {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.65);
+            margin-top: 6px
+        }
+
+        /* confetti hearts */
+        .hearts {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 40
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            transform: translateY(-20px);
+            opacity: 0.95;
+            animation: fall linear forwards;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(120vh) rotate(360deg);
+                opacity: 0.0
+            }
+        }
+
+        footer {
+            padding: 12px 18px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+            text-align: center
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="left">
+            <div class="title">
+                <div class="heart">❤</div>
+                <div>
+                    <div>Happy Birthday, <strong id="girlName">Bhavi</strong> ✨</div>
+                    <div style="font-size:12px;color:rgba(255,255,255,0.7);margin-top:6px">A little corner made just for
+                        you — from me...</div>
+                </div>
+            </div>
+
+            <div class="subtitle">
+                <div class="word for you " id="shayariBox">
+                    <strong>You're not just my girlfriend—you're my everything. You make love feel easy and beautiful.
+                        Thank you for being you. I love you more each day. Here's to a lifetime of birthdays together. I
+                        adore you." <br><br>
+                        <strong>Wishing you a magical birthday full of love, joy, and all the happiness in the world! i
+                            love you meri Moti... ❤️
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn" id="playBtn">Play Surprise Message</button>
+                <button class="btn ghost" id="toggleShayari">other word</button>
+                <button class="btn ghost" id="confettiBtn">Celebrate 🎉</button>
+            </div>
+
+            <div style="margin-top:8px">
+                <div class="small-note">Tip: Click "other word" to cycle through more lines & personalize. Replace
+                    images in the right panel to add your photos.</div>
+            </div>
+        </div>
+
+        <div class="right">
+            <div class="frame" id="photoFrame">
+                <!-- Replace these image filenames with your photos (img1.jpg, img2.jpg etc) -->
+                <img id="mainPhoto" src="img1.png" alt="Us" onerror="this.style.display='none'">
+                <div class="caption" id="captionText">My favorite view</div>
+            </div>
+
+            <div class="dots" id="dots">
+                <div class="dot active" data-index="0"></div>
+                <div class="dot" data-index="1"></div>
+                <div class="dot" data-index="2"></div>
+            </div>
+
+            <div style="display:flex;gap:8px;margin-top:8px">
+                <button class="btn" id="prevBtn"
+                    style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--soft)">Prev</button>
+                <button class="btn" id="nextBtn"
+                    style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--soft)">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="hearts" id="heartsContainer"></div>
+    <footer>Made With Lots Of Love ❤️<br>
+        wish GOD loves you </footer>
+
+    <script>
+        // ====== Config: change these to personalize quickly ======
+        const nameDisplay = "Bhavi";         // change name shown on top
+        const captions = [
+            "Our first trip together",
+            "When you laughed so hard",
+            "My favorite picture"
+        ];
+        const photos = ["img1.jpg", "img2.jpg", "img3.jpg"]; // replace files with your photos
+        const shayariList = [
+            "Happy birthday to the one who has my heart Thank you for being my everything. Loving you is a journey of endless happiness and wondrous love, and you make my life so much brighter every single day"
+        ];
+        // ========================================================
+
+        // apply name
+        document.getElementById('girlName').textContent = nameDisplay;
+
+        // photo carousel
+        let idx = 0;
+        const mainPhoto = document.getElementById('mainPhoto');
+        const captionText = document.getElementById('captionText');
+        const dots = document.querySelectorAll('.dot');
+
+        function showPhoto(i) {
+            idx = (i + photos.length) % photos.length;
+            mainPhoto.src = photos[idx];
+            captionText.textContent = captions[idx] || "";
+            dots.forEach(d => d.classList.remove('active'));
+            dots[idx].classList.add('active');
+            mainPhoto.style.transform = "scale(1.02)";
+            setTimeout(() => mainPhoto.style.transform = "scale(1)", 900);
+        }
+        document.getElementById('nextBtn').addEventListener('click', () => showPhoto(idx + 1));
+        document.getElementById('prevBtn').addEventListener('click', () => showPhoto(idx - 1));
+        dots.forEach(d => d.addEventListener('click', (e) => showPhoto(parseInt(e.target.dataset.index))));
+
+        // initialize
+        showPhoto(0);
+
+        // Shayari cycle
+        let sIdx = 0;
+        const shayariBox = document.getElementById('shayariBox');
+        document.getElementById('toggleShayari').addEventListener('click', () => {
+            sIdx = (sIdx + 1) % shayariList.length;
+            shayariBox.innerHTML = "<strong>For My love</strong><br>" + shayariList[sIdx];
+        });
+
+        // confetti hearts
+        function makeHearts(count = 24) {
+            const container = document.getElementById('heartsContainer');
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = "heart";
+                el.style.left = (Math.random() * 100) + "vw";
+                el.style.fontSize = (12 + Math.random() * 28) + "px";
+                el.style.animationDuration = (3 + Math.random() * 3) + "s";
+                el.style.transform = "translateY(-10vh) rotate(" + (Math.random() * 120 - 60) + "deg)";
+                el.style.opacity = (0.8 + Math.random() * 0.2);
+                const colors = ["#ff6b9f", "#ff3b62", "#ff9ab8", "#a29bfe", "#74b9ff", "#81ecec", "#fab1a0"];
+                el.style.color = colors[Math.floor(Math.random() * colors.length)];
+                el.innerText = "❤";
+                container.appendChild(el);
+                // remove after animation
+                setTimeout(() => el.remove(), 7000);
+            }
+        }
+
+        document.getElementById('confettiBtn').addEventListener('click', () => makeHearts(28));
+
+        // surprise message (text-to-speech if possible)
+        const playBtn = document.getElementById('playBtn');
+        playBtn.addEventListener('click', async () => {
+            // 1) Try to play a simple recorded message if user replaces 'message.mp3' in folder
+            const audioFile = "message.mp3"; // optional: put a recorded voice file named message.mp3 in same folder
+            try {
+                const a = new Audio(audioFile);
+                await a.play();
+                return;
+            } catch (e) {
+                // fallback: use speechSynthesis to speak a prewritten message
+                const msg = `Happy Birthday ${nameDisplay}. You are my sunshine, my peace, my everything. I love you more than words can say.`;
+                if ('speechSynthesis' in window) {
+                    const s = new SpeechSynthesisUtterance(msg);
+                    s.rate = 1;
+                    s.pitch = 1.1;
+                    window.speechSynthesis.speak(s);
+                } else {
+                    // show a temporary popup text if no TTS available
+                    alert("Message: " + msg);
+                }
+            }
+        });
+
+        // Small graceful fallback: if images missing, show a friendly placeholder
+        mainPhoto.onerror = function () {
+            mainPhoto.style.display = "none";
+            captionText.textContent = "Add your photos (img1.jpg, img2.jpg, img3.jpg) in the same folder to see them here.";
+        };
+
+        // optional: auto confetti a little after load
+        setTimeout(() => makeHearts(100), 1200);
+    </script>
+</body>
